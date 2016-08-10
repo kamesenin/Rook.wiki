@@ -1,0 +1,44 @@
+Welcome to the Rook wiki! It will try to give You overview of how to use Rook with Blueprints and C++
+
+
+# Before we start
+## MyTestProject 
+For wiki purpose we will have to setup new project (if You have Your own project, skip this part). If You don't want to use C++ use Blueprint type
+![](http://i.imgur.com/HpprSG3.png)
+After Unreal creation of project close the editor. 
+## Getting plugin files
+There are two ways of doing that. Either grabbing zip file from git Rook page by using "Clone or Download" button or clone it to directory using git. **Before doing that** I recommend to create "Plugins" directory in Your project
+
+![](http://i.imgur.com/c7TZHDj.png)
+
+In this directory You will have to create "Rook" folder and put files from zip file or clone project there.
+
+![](http://i.imgur.com/vz8Axvq.png)
+
+# Making and playing my first audio - my very first RookAudioController
+If You got all needed files You are up and ready to use Rook.
+
+## Blueprint way
+To create audio blueprint just right click in folder that You will store them
+
+![](http://i.imgur.com/VLSObvn.png) 
+
+Expand "All classes" and type in Rook
+
+![](http://i.imgur.com/2zB0h4U.png)
+
+Please select RookAudioController. New blueprint will be created and when You open it, You will see something like this, if You can adjust Your layout so "Details" panel is much wider.
+
+![](http://i.imgur.com/5YdTbe4.png)
+
+## C++ way
+Well that is way easier. **You have to** remember to include RookAudioController.h 
+Here is small example:
+
+` void UMyClass::CreateRookAudio() {`
+
+    URookAudioController* RookAudio = NewObject<URookAudioController>(); //You may add Outer in ()
+
+ `}`
+
+Of course You can have this pointer in header file and if so do remember to mark this as UPROPERTY()
