@@ -89,7 +89,7 @@ With ready RookAudioController let's just open level blueprint. Right click on i
 
 ![](http://i.imgur.com/OHQJkzn.png)
 
-Now select Play. Here You need to provide a blueprint with our RookAudioController and a Parent. Parent has to be actor and for test purposes You can drag and drop EmptyActor on scene, go back to blueprint and with right click choose [https://docs.unrealengine.com/latest/INT/Gameplay/HowTo/ReferenceAssets/Blueprints/](Reference) . Now add Event BeginPlay node, connect nodes so it should more or less look like this:
+Now select Play. Here You need to provide a blueprint with our RookAudioController and a Parent. Parent has to be actor and for test purposes You can drag and drop EmptyActor on scene, go back to blueprint and with right click choose [Reference](https://docs.unrealengine.com/latest/INT/Gameplay/HowTo/ReferenceAssets/Blueprints/). Now add Event BeginPlay node, connect nodes so it should more or less look like this:
 
 ![](http://i.imgur.com/diph6Mo.png)
 
