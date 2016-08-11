@@ -100,3 +100,13 @@ You can also play the same RookAudioController blueprint with different actors -
 ### C++
 
 ### AnimationNotification
+
+For test purpose You should create new project based on ThirdPersonPerspective example since it already has character with animation. Now find manequin Run animation. On the timeline right click and expand Add Notify
+
+![](http://i.imgur.com/6ok8siC.png)
+
+Select RookPlayAudioNotification and click on it. You will see in details (on the right side) a simple setup where You can place an audio blueprint , for ex. footstep
+
+![](http://i.imgur.com/3z0TMtR.png)
+
+Now every time animation hits this key it will play audio which was setup
