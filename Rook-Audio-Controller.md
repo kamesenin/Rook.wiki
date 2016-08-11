@@ -109,4 +109,36 @@ Select RookPlayAudioNotification and click on it. You will see in details (on th
 
 ![](http://i.imgur.com/3z0TMtR.png)
 
-Now every time animation hits this key it will play audio which was setup
+Now every time animation hits this key it will play audio which was setup.
+
+## Additional
+
+###Stop node
+You can stop audio from blueprint Stop node using Rook context menu
+
+![](http://i.imgur.com/EpX3YIR.png)
+
+###Pause node
+You can pause audio from blueprint Pause node using Rook context menu
+
+![](http://i.imgur.com/ukqqlSr.png)
+
+###Debug lines node
+By using this node and setting it as Enable You will see serunding 'spheres' around actor who has this particle 3D RookAudioController. Audio Gain (Volume) has blue color, for Lowpass it's yellow and for Bandpass it's green. Note that this feature is just for editor
+
+![](http://i.imgur.com/q4kkZmC.png) 
+
+###Changing EAX node
+Whenever You want to change EAX on RookAudioController ,You can use this node for that. Be aware that in future there will be also an EAX Volume Boxes (not yet implemented)
+
+![](http://i.imgur.com/nPFLQjP.png)
+
+###Change Surface node
+If You want to change current Surface type for ex. while character steps on metal/wood/stone floor, You can use this node to set current Surface
+
+![](http://i.imgur.com/C7lEJQ9.png)
+
+###Changing dB
+This node is used for changing multichannel audio decibels. Be aware that in future there will be music system and mixer which will change this value on runtime
+
+![](http://i.imgur.com/Q5WgIyB.png) 
