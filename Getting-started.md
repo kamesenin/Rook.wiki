@@ -42,3 +42,5 @@ Here is small example:
  `}`
 
 Of course You can have this pointer in header file and if so do remember to mark this as UPROPERTY()
+
+Ok, now let's go to [Rook Audio Controller](https://github.com/kamesenin/Rook/wiki/Rook-Audio-Controller)
