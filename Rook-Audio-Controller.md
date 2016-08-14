@@ -99,6 +99,100 @@ You can also play the same RookAudioController blueprint with different actors -
 
 ### C++
 
+Please remember to include important headers. Example below is just a test to show how play Rook audio in C++.
+
+Header file. 
+```
+#pragma once
+
+#include "GameFramework/Actor.h"
+#include "TestActor.generated.h"
+
+UCLASS()
+class MYPROJECTCODE_API ATestActor : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	// Sets default values for this actor's properties
+	ATestActor();
+
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+	
+	// Called every frame
+	virtual void Tick( float DeltaSeconds ) override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "TestActor")
+	class USoundWave* Audio;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "TestActor")
+	class UCurveFloat* Curve;
+
+	class URookAudioController* RookAudio = nullptr;
+	
+private:
+	FTimerHandle TimeHanlder;
+	void CreateRookAudio();
+	void PlayAudio();
+	void StopAudio();
+};
+```
+
+CPP file
+```
+#include "MyProjectCodePrivatePCH.h"
+#include "MyProjectCode.h"
+#include "TestActor.h"
+#include "RookAudioController.h"
+#include "RookEnums.h"
+#include "RookStructs.h"
+#include "Runtime/Engine/Classes/Sound/SoundWave.h"
+#include "Runtime/Engine/Classes/Curves/CurveFloat.h"
+
+// Sets default values
+ATestActor::ATestActor()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+
+}
+
+// Called when the game starts or when spawned
+void ATestActor::BeginPlay()
+{
+	Super::BeginPlay();
+	CreateRookAudio();
+}
+
+void ATestActor::CreateRookAudio() {
+	if ( Audio && Curve ) {
+		RookAudio = NewObject<URookAudioController>( this );
+		FMonoAudioModel MonoAssts;
+		MonoAssts.AudioAsset = Audio;
+		RookAudio->AudioSourceModel.MonoAssets.Add( MonoAssts );
+		RookAudio->AudioSourceModel.VolumeOverDistanceCurve = Curve;
+		RookAudio->AudioSourceModel.PlaybackOption = EPlayback::Loop;
+		
+		GetWorld()->GetTimerManager().SetTimer( TimeHanlder, this, &ATestActor::PlayAudio, 3.0f, false );
+	}	
+}
+
+void ATestActor::PlayAudio() {
+	RookAudio->Play( this );
+	GetWorld()->GetTimerManager().SetTimer( TimeHanlder, this, &ATestActor::StopAudio, 3.0f, false );
+}
+
+void ATestActor::StopAudio() {
+	RookAudio->Stop();
+}
+
+// Called every frame
+void ATestActor::Tick( float DeltaTime )
+{
+	Super::Tick( DeltaTime );
+
+}
+```
 ### AnimationNotification
 
 For test purpose You should create new project based on ThirdPersonPerspective example since it already has character with animation. Now find manequin Run animation. On the timeline right click and expand Add Notify
