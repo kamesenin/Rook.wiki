@@ -32,7 +32,17 @@ Please select RookAudioController. New blueprint will be created and when You op
 ![](http://i.imgur.com/5YdTbe4.png)
 
 ## C++ way
-Well that is way easier. **You have to** remember to include RookAudioController.h 
+###First use in C++ project
+It's very important to include Rook in Your project build file (for ex. MyProjectCode.Build.cs).
+You need to add:
+
+**PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "Rook" });**
+
+and
+
+**PublicIncludePaths.AddRange(new string[] { "Rook/Public" });**
+
+Ok, lets setup RookAudioController. Well that is way easier then blueprint way. **You have to** remember to include RookAudioController.h 
 Here is small example:
 
 ` void UMyClass::CreateRookAudio() {`
