@@ -1,14 +1,19 @@
 ## Let's prepare our RookAudioController
-With ready RookAudioController we can finally start filling needed fields.
-First and very important propriety is **AudioBus**
-Here is list of available audio buses:
+With our RookAudioController ready we can finally start filling needed fields.
+
+### AudioBus
+This is a very important property. Here is list of available audio buses:
 **Ambience, EFX, EFX3D, Foley, Foley3D, HUD, Music, SFX, SFX3D, Voice, Voice3D**
 As You may noticed they are separated to by 3D and 2D (without 3D suffix). It's very important to choose proper AudioBus.
-Next are **Multichannel Assets** and **Mono Assets** . They are arrays of audio assets that You would like to use.
+Next are **Multichannel Assets** and **Mono Assets**. They are arrays of audio assets that You would like to use.
+
 ### Multichannel Assets
 MultichannelAudioModel has only two entries:
-AudioAsset - here You put audio asset with more than two channels (up to 7.1). How to create proper for ex. 5.1 file go to [Epic Wiki](https://docs.unrealengine.com/latest/INT/Engine/Audio/WAV/index.html)
-Decibels - it's float value from 0.0f to -100.0f [Wikipedia](https://en.wikipedia.org/wiki/Decibel)
+AudioAsset - here You put audio asset with more than two channels (up to 7.1). How to create a proper e.g. 5.1 file go to [Epic Wiki](https://docs.unrealengine.com/latest/INT/Engine/Audio/WAV/index.html)
+
+### Decibels
+
+It's a float value from 0.0f to -100.0f [Wikipedia](https://en.wikipedia.org/wiki/Decibel)
 
 ### Mono Asset
 MonoAudioModel has only two entries:
@@ -17,9 +22,9 @@ SurfaceAffectingAudio - its [Unreal SurfaceType](https://docs.unrealengine.com/l
 
 ### Playback Option
 Rook currently supports different playback options like:
-- Single - will play olny once
-- Loop - audio will loop until user will stop it
-- Random - random audio source will be selected and after finish it will select new one
+- Single - will play only once
+- Loop - audio will loop until stopped by the user
+- Random - a random audio source will be selected and after it's done it will select a new one
 - SingleRandom - random audio source will be selected, however it will not set new one after finish - use has to Play again
 - Sequence - audio assets will play in sequence one after another (when it's finished)
 - SingleSequence - audio assets will play in sequence only when user will use Play after audio finishes play
@@ -29,8 +34,8 @@ If You want to have random pitch on Your audio asset just check this box and set
 
 ### AudioSource EAX
 Thanks to [OpenAL Soft](http://kcat.strangesoft.net/openal.html) we can use [EAX](https://en.wikipedia.org/wiki/Environmental_Audio_Extensions) . It also should work with multichannel audio. Please also remember to set **AudioSourceEAXGain**. 
-Here is the list of available EAX:
 
+Here is the list of available EAX:
 GenericEffect, PaddedCell, Room, Bathroom, Livingroom, StoneRoom, Auditorium,
 ConcertHall, Cave, Arena, Hangar, CarpetedHallway, Hallway, StoneCorridor, Alley,
 Forest, City, Mountains, Quarry, Plain, ParkingLot, SewerPipe, Underwater, Drugged,
@@ -53,9 +58,9 @@ DrivingPitGarage, DrivingInCarRacer, DrivingInCarSports, DrivingInCarLuxury,
 DrivingFullGrandstand, DrivingEmptyGrandstand, DrivingTunnel,
 CityStreet, CitySubway, CityMuseum, CityLibrary, CityUnderpass, CityAbandoned
 
-###VolumeOverDistanceCurve 
-If You are using 3D audio this curve is very important. Rook checks current distance from audio listener to audio source and then looks up position on curve and apply volume. 
-To create float curve You need to right click in folder where You want to store it and select
+### VolumeOverDistanceCurve 
+If You are using 3D audio this curve is very important. Rook checks the current distance from audio listener to audio source and then looks up the position on the curve and applies the given volume.
+To create the float curve You need to right click in the folder that You'd like it to be stored in and select
 
 ![](http://i.imgur.com/Th6HU8o.png)
 
@@ -65,17 +70,17 @@ Basic curve looks like that:
 
 Please do remember that **Time** is **Distance** and **Value** is **Volume**
 
-###LowpassOverDistanceCurve and BandassOverDistanceCurve
-They are not necessary however if You want used them setup is the same as Volume Curve. Please do remember they are only for 3D audio.
+### LowpassOverDistanceCurve and BandassOverDistanceCurve
+They are not necessary. However, if You want to use them setup is the same as Volume Curve. Please do remember they are only for 3D audio.
 
-###UseVelocity
-If You want to audio asset be affected by it's velocity check this box.
+### UseVelocity
+If You want the audio asset to be affected by it's velocity, check this box.
 
-###UseRaytrace
+### UseRaytrace
 This is rather experimental feature. It will do simple raytrace, use STC and SAC + distance to create dynamic audio feedback. Curves for volume, lowpass and bandpass will be ignored. 
 
-###PlayLimit
-It limits Play request. For ex. if there are currently playing 10 ambulance sounds with the same RookAudioController the 11th will be not played if Play Limit is set to 10.
+### PlayLimit
+This limits play requests. If there are currently playing 10 ambulance sounds with the same RookAudioController the 11th will not be not played if PlayLimit is set to 10.
 
 ## Let's Play
 
@@ -85,11 +90,11 @@ There are three ways to play audio on RookAudioController
 - by AnimationNotification
 
 ### Blueprints
-With ready RookAudioController let's just open level blueprint. Right click on it and look in context menu for Rook. Expanded Rook categorie should look like that:
+With your RookAudioController ready, let's just open the level blueprint. Right click on it and look in context menu for Rook. Expanded Rook category should look like that:
 
 ![](http://i.imgur.com/OHQJkzn.png)
 
-Now select Play. Here You need to provide a blueprint with our RookAudioController and a Parent. Parent has to be actor and for test purposes You can drag and drop EmptyActor on scene, go back to blueprint and with right click choose [Reference](https://docs.unrealengine.com/latest/INT/Gameplay/HowTo/ReferenceAssets/Blueprints/). Now add Event BeginPlay node, connect nodes so it should more or less look like this:
+Now select Play. Here You need to provide a blueprint with our RookAudioController and a Parent. Parent has to be actor and for test purposes. You can drag and drop EmptyActor on scene, go back to the blueprint and with right click choose [Reference](https://docs.unrealengine.com/latest/INT/Gameplay/HowTo/ReferenceAssets/Blueprints/). Now add Event BeginPlay node, connect nodes so it should more or less look like this:
 
 ![](http://i.imgur.com/diph6Mo.png)
 
@@ -101,8 +106,8 @@ You can also play the same RookAudioController blueprint with different actors -
 
 Please remember to include important headers. Example below is just a test to show how play Rook audio in C++.
 
-Header file. 
-```
+Header file:
+```c++
 #pragma once
 
 #include "GameFramework/Actor.h"
@@ -138,8 +143,8 @@ private:
 };
 ```
 
-CPP file
-```
+CPP file:
+```c++
 #include "MyProjectCodePrivatePCH.h"
 #include "MyProjectCode.h"
 #include "TestActor.h"
@@ -199,40 +204,40 @@ For test purpose You should create new project based on ThirdPersonPerspective e
 
 ![](http://i.imgur.com/6ok8siC.png)
 
-Select RookPlayAudioNotification and click on it. You will see in details (on the right side) a simple setup where You can place an audio blueprint , for ex. footstep
+Select RookPlayAudioNotification and click on it. You will see in details (on the right side) a simple setup where You can place an audio blueprint, e.g. footstep.
 
 ![](http://i.imgur.com/3z0TMtR.png)
 
-Now every time animation hits this key it will play audio which was setup.
+Now every time animation hits this key it will play audio with Your setup.
 
 ## Additional
 
-###Stop node
+### Stop node
 You can stop audio from blueprint Stop node using Rook context menu
 
 ![](http://i.imgur.com/EpX3YIR.png)
 
-###Pause node
+### Pause node
 You can pause audio from blueprint Pause node using Rook context menu
 
 ![](http://i.imgur.com/ukqqlSr.png)
 
-###Debug lines node
-By using this node and setting it as Enable You will see serunding 'spheres' around actor who has this particle 3D RookAudioController. Audio Gain (Volume) has blue color, for Lowpass it's yellow and for Bandpass it's green. Note that this feature is just for editor
+### Debug lines node
+By using this node and setting it as Enable You will see serunding 'spheres' around the actor which has this particle 3D RookAudioController. Audio Gain (Volume) has blue color, for Lowpass it's yellow and for Bandpass it's green. Note that this feature is just for editor.
 
 ![](http://i.imgur.com/q4kkZmC.png) 
 
-###Changing EAX node
-Whenever You want to change EAX on RookAudioController ,You can use this node for that. Be aware that in future there will be also an EAX Volume Boxes (not yet implemented)
+### Changing EAX node
+Whenever You want to change EAX on RookAudioController, You can use this node for that. Be aware that in future there will be also an EAX Volume Boxes (not yet implemented).
 
 ![](http://i.imgur.com/nPFLQjP.png)
 
-###Change Surface node
-If You want to change current Surface type for ex. while character steps on metal/wood/stone floor, You can use this node to set current Surface
+### Change Surface node
+If You want to change current Surface type for ex. while character steps on metal/wood/stone floor, You can use this node to set current Surface.
 
 ![](http://i.imgur.com/C7lEJQ9.png)
 
-###Changing dB
-This node is used for changing multichannel audio decibels. Be aware that in future there will be music system and mixer which will change this value on runtime
+### Changing dB
+This node is used for changing multichannel audio decibels. Be aware that in future there will be music system and mixer which will change this value on runtime.
 
 ![](http://i.imgur.com/Q5WgIyB.png) 
